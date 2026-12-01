@@ -9,3 +9,6 @@ local.properties
 /captures
 .externalNativeBuild
 .cxx
+node_modules/
+game/web/public/game.js
+!game/release/*.apk

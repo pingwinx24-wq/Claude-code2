@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Політ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <div id="menu" class="screen">
+    <div class="topbar">
+      <div class="pill coin-pill"><span class="coin-ico"></span><span id="coins">0</span></div>
+      <div class="pill best-pill"><span class="pill-ico">🏁</span><span id="best">0 м</span></div>
+      <button id="btnSettings" class="round-btn" aria-label="Налаштування">
+        <svg viewBox="0 0 24 24" width="62%" height="62%"><path fill="#4a4f5c" d="M19.14 12.94a7.5 7.5 0 0 0 .05-.94 7.5 7.5 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7 7 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7 7 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.67 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.39 1.05.7 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54a7 7 0 0 0 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </div>
+    <div class="stage-banner">
+      <div class="stage-plane">✈️</div>
+      <div class="stage-name" id="stageName">Дерев'яний ящик</div>
+      <div class="evo-ring" id="evoRing"><span id="evoPct">0%</span></div>
+    </div>
+    <div id="tapStart" class="tap-text">ТОРКНИСЬ,<br>ЩОБ ЛЕТІТИ</div>
+    <div id="cards" class="cards"></div>
+  </div>
+
+  <div id="hud" class="screen hidden">
+    <div class="hud-top">
+      <div id="hudDist" class="hud-dist">0 м</div>
+      <div id="hudBest" class="hud-best"></div>
+    </div>
+    <div class="hud-left pill small"><span class="coin-ico"></span><span id="hudCoins">0</span></div>
+    <div class="hud-right">
+      <div id="hudSpeed">0 км/год</div>
+      <div id="hudAlt">↑ 0 м</div>
+    </div>
+    <div id="fuelWrap" class="fuel-wrap"><span>⛽</span><div class="fuel-bar"><div id="fuelFill"></div></div></div>
+    <button id="btnTurbo" class="turbo-btn"><span class="t-ico">🔥</span><span class="t-txt">ТУРБО</span><b id="turboCount">x1</b></button>
+    <div id="hint" class="hint">ТРИМАЙ ЕКРАН — ВГОРУ<br><small>відпусти — планеруй</small></div>
+    <div id="popups"></div>
+  </div>
+
+  <div id="results" class="modal hidden">
+    <div class="panel">
+      <div class="panel-title">ПОЛІТ ЗАВЕРШЕНО</div>
+      <div class="res-dist"><span id="resDist">0</span><small> м</small></div>
+      <div id="resRecord" class="record-badge">НОВИЙ РЕКОРД!</div>
+      <div class="res-rows">
+        <div class="res-row"><span>Дистанція</span><b id="rDist">0</b></div>
+        <div class="res-row"><span>Зібрані монети</span><b id="rPick">0</b></div>
+        <div class="res-row"><span>Відскоки від води</span><b id="rSkips">0</b></div>
+        <div class="res-row"><span>Множник доходу</span><b id="rMult">x1</b></div>
+      </div>
+      <div class="res-total"><span class="coin-ico big"></span><span id="resTotal">0</span></div>
+      <button id="btnCollect" class="big-btn green">ЗАБРАТИ</button>
+    </div>
+  </div>
+
+  <div id="settings" class="modal hidden">
+    <div class="panel">
+      <div class="panel-title">НАЛАШТУВАННЯ</div>
+      <button id="tSound" class="row-btn">🔊 Звук: <b>Увімк</b></button>
+      <button id="tVibro" class="row-btn">📳 Вібрація: <b>Увімк</b></button>
+      <button id="btnAdminOpen" class="row-btn purple">🛠️ Адмін-панель</button>
+      <button id="btnReset" class="row-btn danger">🗑️ Скинути весь прогрес</button>
+      <button class="big-btn blue js-close">ЗАКРИТИ</button>
+      <div class="ver">Політ: Прокачай Літак · v1.0</div>
+    </div>
+  </div>
+
+  <div id="admin" class="modal hidden">
+    <div class="panel">
+      <div class="panel-title">🛠️ АДМІН-ПАНЕЛЬ</div>
+      <div class="admin-coins">Монети: <span class="coin-ico"></span><b id="adminCoins">0</b></div>
+      <div class="admin-row">
+        <input id="adminAmount" type="number" inputmode="numeric" min="0" placeholder="Скільки монет?">
+        <button id="adminGive" class="btn green">ВИДАТИ</button>
+      </div>
+      <div class="admin-grid">
+        <button class="btn gold" data-add="1000">+1K</button>
+        <button class="btn gold" data-add="10000">+10K</button>
+        <button class="btn gold" data-add="100000">+100K</button>
+        <button class="btn gold" data-add="1000000">+1M</button>
+        <button class="btn gold" data-add="100000000">+100M</button>
+        <button class="btn gold" data-add="1000000000">+1B</button>
+      </div>
+      <button id="adminMax" class="row-btn purple">⭐ Прокачати все на МАКС</button>
+      <button id="adminNext" class="row-btn">⬆️ +1 рівень усім деталям</button>
+      <button id="adminFuel" class="row-btn">⛽ Безкінечне паливо: <b>Вимк</b></button>
+      <button id="adminLvlReset" class="row-btn danger">↺ Скинути прокачку</button>
+      <button id="adminZero" class="row-btn danger">✖ Обнулити монети</button>
+      <button class="big-btn blue js-close">ЗАКРИТИ</button>
+    </div>
+  </div>
+
+  <div id="confirm" class="modal hidden">
+    <div class="panel">
+      <div class="panel-title" id="confirmText">Ви впевнені?</div>
+      <div class="confirm-row">
+        <button id="confirmNo" class="big-btn blue">НІ</button>
+        <button id="confirmYes" class="big-btn red">ТАК</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="loading">ЗАВАНТАЖЕННЯ...</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
